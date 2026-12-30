@@ -45,3 +45,13 @@ async def health_check(ctx) -> dict:
         "connections": len(connections),
         "detail": f"{len(connections)} Qlik Cloud tenant(s) connected." if connections else "No Qlik Cloud tenant connected yet.",
     }
+
+# Declared secrets (SDK 6.21.0 manifest parity)
+ext.secret(
+    name='qlik_connections',
+    description="JSON array of connected Qlik accounts/credentials. Managed by the app's connect/disconnect tools.",
+    required=False,
+    write_mode='both',
+    max_bytes=16384,
+    scope='user',
+)

@@ -1,1 +1,2 @@
 httpx>=0.27
+imperal-sdk>=6.21.0
